@@ -1,6 +1,11 @@
 name: Build Vernola
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: 'Опублікувати як реліз (тег = v + версія з package.json)'
+        type: boolean
+        default: true
   push:
     tags: ['v*']
   release:
@@ -30,14 +35,29 @@ jobs:
           path: |
             release/*.exe
             release/*.dmg
-      - if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
-          name: Vernola ${{ github.event.release.tag_name || github.ref_name }}
-          files: |
-            release/*.exe
-            release/*.dmg
             release/*.zip
             release/*.blockmap
             release/latest*.yml
+
+  publish:
+    needs: build
+    if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v') || inputs.release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: ver
+        run: |
+          T="${{ github.event.release.tag_name }}"
+          if [ -z "$T" ] && [[ "${{ github.ref }}" == refs/tags/* ]]; then T="${{ github.ref_name }}"; fi
+          if [ -z "$T" ]; then T="v$(node -p "require('./package.json').version")"; fi
+          echo "tag=$T" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - run: ls -la dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: Vernola ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          files: dist/*
