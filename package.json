@@ -76,10 +76,13 @@
     "artifactName": "Vernola-mac-${arch}.${ext}",
     "publish": {
       "provider": "github",
+      "owner": "rkpvrkddsb-sketch",
+      "repo": "vernola",
       "releaseType": "release"
     }
   },
   "dependencies": {
     "electron-updater": "^6.3.9"
-  }
+  },
+  "releasesUrl": "https://github.com/rkpvrkddsb-sketch/vernola/releases/latest"
 }
