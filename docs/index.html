@@ -2,7 +2,9 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#23253a">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Vernola — карти, які вчать</title>
 <meta name="description" content="Vernola by J13 — програма для Windows і Mac: карти знань, навчання, сценарії-анімації, 3D і кілька мов в одній карті.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20cx%3D%2225%25%22%20cy%3D%2215%25%22%20r%3D%22110%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234f5875%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%232e3149%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2323253a%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%2218%22%3E%3Cpath%20d%3D%22M256%20256C200%20256%20190%20150%20128%20150%22%20stroke%3D%22%238d99ae%22/%3E%3Cpath%20d%3D%22M256%20256C200%20256%20190%20362%20128%20362%22%20stroke%3D%22%23a3b493%22/%3E%3Cpath%20d%3D%22M256%20256C312%20256%20322%20150%20384%20150%22%20stroke%3D%22%23f4b18f%22/%3E%3Cpath%20d%3D%22M256%20256C312%20256%20322%20362%20384%20362%22%20stroke%3D%22%23ee7d52%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%2258%22%20fill%3D%22%23ee7d52%22/%3E%3Cg%20fill%3D%22%23eef1f6%22%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22150%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22362%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%22384%22%20cy%3D%22150%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%22384%22%20cy%3D%22362%22%20r%3D%2230%22/%3E%3C/g%3E%3C/svg%3E">
@@ -171,7 +173,10 @@ footer a:hover{color:#fff}
 header .byj .j13-logo{--j13-h:20px;color:#eef1f6}
 
 /* intro */
-#intro{position:fixed;inset:0;z-index:100;pointer-events:auto}
+html{background:#23253a}
+body.loading{background:#23253a;overflow:hidden}
+
+#intro{position:fixed;top:0;left:0;right:0;bottom:0;height:100lvh;min-height:100vh;z-index:100;pointer-events:auto}
 #intro .bgl{position:absolute;inset:0;background:radial-gradient(120% 120% at 15% 10%,#8d99ae 0%,#4f5875 30%,#2e3149 65%,#23253a 100%);transition:opacity .35s ease .45s}
 #intro .mk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:24px;color:#eef1f6}
 #intro .j13-logo{--j13-h:clamp(84px,13vw,132px);animation:lgIn .7s cubic-bezier(.2,1.2,.4,1) both;transform-origin:0 0}
