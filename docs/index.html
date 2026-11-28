@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vernola — карти, які вчать</title>
+<meta name="description" content="Vernola by J13 — програма для Windows і Mac: карти знань, навчання, сценарії-анімації, 3D і кілька мов в одній карті.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20cx%3D%2225%25%22%20cy%3D%2215%25%22%20r%3D%22110%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234f5875%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%232e3149%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2323253a%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%2218%22%3E%3Cpath%20d%3D%22M256%20256C200%20256%20190%20150%20128%20150%22%20stroke%3D%22%238d99ae%22/%3E%3Cpath%20d%3D%22M256%20256C200%20256%20190%20362%20128%20362%22%20stroke%3D%22%23a3b493%22/%3E%3Cpath%20d%3D%22M256%20256C312%20256%20322%20150%20384%20150%22%20stroke%3D%22%23f4b18f%22/%3E%3Cpath%20d%3D%22M256%20256C312%20256%20322%20362%20384%20362%22%20stroke%3D%22%23ee7d52%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%2258%22%20fill%3D%22%23ee7d52%22/%3E%3Cg%20fill%3D%22%23eef1f6%22%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22150%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22362%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%22384%22%20cy%3D%22150%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%22384%22%20cy%3D%22362%22%20r%3D%2230%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#23253a;--ink2:#2e3149;--paper:#f4f6f9;--card:#fff;--mute:#5d6680;--line:rgba(60,75,100,.14);--acc:#ee7d52;--acc2:#c9603a;--soft:#ffe3cc;--r:20px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--acc2)}
+img,svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:inherit;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn-acc{background:var(--acc);color:var(--ink);box-shadow:0 10px 24px -12px rgba(238,125,82,.8)}
+.btn-acc:hover{background:#f28c63}
+.btn-ghost{background:transparent;color:#eef1f6;border:1px solid rgba(238,241,246,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-dark{background:var(--ink);color:#eef1f6}
+.btn-dark:hover{background:#34375a}
+.btn-line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-line:hover{border-color:var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:10px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(35,37,58,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);color:#eef1f6}
+.hd{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:800;font-size:19px;margin-right:auto}
+.logo small{font-weight:600;font-size:12px;color:#aab3c7;margin-left:2px}
+nav.top{display:flex;gap:4px}
+nav.top a{color:#d6dbe6;text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px}
+nav.top a:hover{background:rgba(255,255,255,.08);color:#fff}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.08);padding:3px;border-radius:999px}
+.lang button{font:inherit;font-size:12px;font-weight:800;border:0;background:transparent;color:#c9d0de;padding:6px 9px;border-radius:999px;cursor:pointer;min-width:34px}
+.lang button[aria-pressed=true]{background:#eef1f6;color:var(--ink)}
+.hd .btn{min-height:40px;font-size:14px;padding:0 16px}
+@media (max-width:900px){nav.top{display:none}}
+@media (max-width:560px){.hd .btn{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(120% 120% at 15% 10%,#8d99ae 0%,#4f5875 30%,#2e3149 65%,#23253a 100%);color:#eef1f6;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:96px}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:64px}}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(238,125,82,.18);color:#ffd2bd}
+h1{margin:18px 0 18px;font-size:clamp(40px,6vw,70px);line-height:1.02;font-weight:800;letter-spacing:-.025em}
+.lead{margin:0 0 28px;font-size:19px;color:#c9d0de;max-width:540px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta .btn-acc{min-height:56px;font-size:17px;padding:0 26px}
+.meta{margin-top:16px;font-size:13px;color:#aab3c7}
+.meta a{color:#ffd2bd}
+.shot{position:relative;border-radius:18px;background:#1b1d2e;box-shadow:0 50px 90px -30px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;background:#2a2c44}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin:0 auto;font-size:12px;color:#9aa3b8;font-weight:600;transform:translateX(-24px)}
+.canvas{position:relative;aspect-ratio:16/10;background:radial-gradient(130% 130% at 18% 12%,#fff 0%,#e7ebf2 50%,#c3cbd8 100%)}
+.canvas svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.nd{position:absolute;transform:translate(-50%,-50%);padding:9px 14px;border-radius:12px;background:#fff;color:var(--ink);font-weight:800;font-size:clamp(10px,1.3vw,14px);white-space:nowrap;box-shadow:0 8px 18px -8px rgba(30,40,70,.45);border:2px solid var(--c,#5f6f8a);animation:pop .6s both}
+.nd.root{background:var(--ink);color:#fff;border-color:var(--ink);font-size:clamp(12px,1.6vw,17px);padding:12px 18px}
+.nd small{display:block;font-weight:600;font-size:.75em;color:var(--mute)}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.8)}}
+.truck{position:absolute;width:22px;height:15px;border-radius:5px;background:var(--acc);box-shadow:0 4px 10px rgba(0,0,0,.25);transform:translate(-50%,-50%);animation:drive 6s ease-in-out infinite}
+@keyframes drive{0%,10%{left:70%;top:72%}45%,55%{left:79%;top:72%}90%,100%{left:70%;top:72%}}
+.route{stroke-dasharray:1.2 2.4;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+.chip{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.chip b{font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;background:rgba(35,37,58,.85);color:#fff}
+@media (max-width:600px){.truck,.route{display:none}}
+@media (prefers-reduced-motion:reduce){.truck,.route,.nd{animation:none}}
+
+/* sections */
+section{padding:88px 0}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);margin:0 0 10px}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+.sub{font-size:18px;color:var(--mute);max-width:640px;margin:0 0 44px}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}}
+@media (max-width:620px){.g4,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--acc2);margin-bottom:16px}
+.ic svg{width:22px;height:22px}
+.card h3{margin:0 0 6px;font-size:18px;font-weight:800}
+.card p{margin:0;color:var(--mute);font-size:15px}
+
+.steps{counter-reset:s}
+.step{position:relative;padding:28px 24px 24px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;margin-bottom:14px}
+.step h3{margin:0 0 6px;font-size:18px}.step p{margin:0;color:var(--mute)}
+
+/* offline band */
+.band{background:var(--ink);color:#eef1f6}
+.band .sub{color:#aab3c7}
+.band .card{background:#2e3149;border-color:rgba(255,255,255,.08)}
+.band .card p{color:#aab3c7}
+.band .ic{background:rgba(238,125,82,.18);color:#ffb08f}
+
+/* pricing */
+.plan{display:flex;flex-direction:column;gap:18px;padding:30px}
+.plan.hot{background:var(--ink);color:#eef1f6;border-color:var(--ink);position:relative}
+.plan.hot .muted{color:#aab3c7}
+.plan .tag{position:absolute;top:22px;right:22px;font-size:12px;font-weight:800;background:var(--acc);color:var(--ink);padding:5px 10px;border-radius:999px}
+.plan h3{font-size:22px;margin:0}
+.price{display:flex;align-items:baseline;gap:6px}
+.price b{font-size:44px;font-weight:800;letter-spacing:-.02em}
+.muted{color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.plan li{display:flex;gap:10px;font-size:15px}
+.plan li svg{flex:none;width:18px;height:18px;margin-top:3px;color:#3f8f6f}
+.plan.hot li svg{color:var(--acc)}
+.plan .btn{margin-top:auto}
+
+/* download */
+#download{background:linear-gradient(180deg,#e9edf3,#f4f6f9)}
+.dl{display:flex;flex-direction:column;gap:14px;padding:28px}
+.dl.rec{outline:3px solid var(--acc);outline-offset:-1px}
+.dl .os{display:flex;align-items:center;gap:14px}
+.dl .os svg{width:40px;height:40px}
+.dl h3{margin:0;font-size:22px}
+.dl .req{font-size:14px;color:var(--mute);margin:0}
+.dl .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.rec-badge{display:none;align-self:flex-start;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--acc2)}
+.dl.rec .rec-badge{display:inline-block}
+.help{margin-top:28px}
+.tabs{display:flex;gap:6px;margin-bottom:16px}
+.tabs button{font:inherit;font-weight:800;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.help ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.help .note{margin:16px 0 0;font-size:14px;color:var(--mute)}
+.mobile-note{display:none;margin-bottom:22px;padding:16px 18px;border-radius:16px;background:var(--soft);font-weight:600}
+.mobile-note .btn{margin-top:10px;min-height:42px;font-size:14px}
+
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 20px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:800;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;line-height:1;color:var(--acc2);transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--mute)}
+
+/* final + footer */
+.final{background:radial-gradient(120% 140% at 80% 0%,#4f5875 0%,#2e3149 55%,#23253a 100%);color:#eef1f6;text-align:center}
+.final .sub{color:#c9d0de;margin-left:auto;margin-right:auto}
+.final .cta{justify-content:center}
+footer{background:#1b1d2e;color:#9aa3b8;font-size:14px;padding:32px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer a{color:#c9d0de;text-decoration:none;margin-left:16px}
+footer a:hover{color:#fff}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:14px 18px;border-radius:14px;font-weight:600;font-size:15px;max-width:min(92vw,520px);box-shadow:0 20px 40px -12px rgba(0,0,0,.5);transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* ===== j13 brand logo (from rkpvrkddsb-sketch.github.io/brand/j13-logo.html) ===== */
+.j13-logo{--j13-h:32px;--implant:#ff2a3a;display:inline-flex;align-items:center;position:relative;isolation:isolate;color:inherit;text-decoration:none;vertical-align:middle}
+.j13-logo .wordmark{height:var(--j13-h);width:auto;display:block;overflow:visible;position:relative;z-index:1}
+.j13-logo .wm-ghost,.j13-logo .wm-implant{position:absolute;left:0;top:50%;height:var(--j13-h);width:auto;margin-top:calc(var(--j13-h)/-2);overflow:visible;pointer-events:none}
+.j13-logo .wm-ghost{opacity:0}.j13-logo .wm-ghost-y{z-index:-1}.j13-logo .wm-ghost-c{z-index:-2}.j13-logo .wm-slice{z-index:1}
+.j13-logo .wm-implant{z-index:0;animation:j13Pulse 2.6s ease-in-out infinite;will-change:opacity}
+.j13-logo .wm-dot,.j13-logo .wm-glow{fill:var(--implant)}.j13-logo .wm-glow{opacity:.95}
+@keyframes j13Pulse{0%,100%{opacity:1}50%{opacity:.74}}
+.j13-logo.glitch .wm-implant{animation:none;opacity:.12}
+.j13-logo:hover .wm-implant{animation-duration:.5s}
+@media (prefers-reduced-motion:reduce){.j13-logo .wm-implant{animation:none}}
+.byj{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:inherit;text-decoration:none;white-space:nowrap}
+.byj .j13-logo{--j13-h:18px}
+header .byj .j13-logo{--j13-h:20px;color:#eef1f6}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;pointer-events:auto}
+#intro .bgl{position:absolute;inset:0;background:radial-gradient(120% 120% at 15% 10%,#8d99ae 0%,#4f5875 30%,#2e3149 65%,#23253a 100%);transition:opacity .35s ease .45s}
+#intro .mk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:24px;color:#eef1f6}
+#intro .j13-logo{--j13-h:clamp(84px,13vw,132px);animation:lgIn .7s cubic-bezier(.2,1.2,.4,1) both;transform-origin:0 0}
+#intro small{color:#c9d0de;font-weight:700;font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:0;animation:fade .4s .55s forwards;transition:opacity .2s}
+#intro.fly{pointer-events:none}
+#intro.fly .bgl{opacity:0}
+#intro.fly small{opacity:0!important;animation:none}
+#intro.fly .j13-logo{animation:none;transition:transform .65s cubic-bezier(.65,0,.25,1)}
+@keyframes lgIn{from{opacity:0;transform:translateY(16px) scale(.9);filter:blur(6px)}}
+@keyframes fade{to{opacity:1}}
+/* reveal */
+.rv{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+body.loading .rv{opacity:0;transform:translateY(18px)}
+body.loading header .j13-logo{visibility:hidden}
+body.loading .logo>svg,body.loading .logo{color:transparent}
+.logo,.logo>svg{transition:color .4s}
+body.loading .logo>svg{opacity:0}.logo>svg{transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.rv{transition:none}}
+</style>
+</head>
+<body class="loading">
+<noscript><style>body.loading .rv{opacity:1;transform:none}#intro{display:none}</style></noscript>
+<div id="intro" aria-hidden="true"><div class="bgl"></div><div class="mk"><span data-j13="intro"></span><small>presents Vernola</small></div></div>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="Vernola">
+      <svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true" style="border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 14px -6px rgba(0,0,0,.6)"><defs><radialGradient id="vg" cx="25%" cy="15%" r="110%"><stop offset="0" stop-color="#4f5875"/><stop offset=".55" stop-color="#2e3149"/><stop offset="1" stop-color="#23253a"/></radialGradient></defs><rect width="512" height="512" rx="112" fill="url(#vg)"/><g fill="none" stroke-linecap="round" stroke-width="18"><path d="M256 256C200 256 190 150 128 150" stroke="#8d99ae"/><path d="M256 256C200 256 190 362 128 362" stroke="#a3b493"/><path d="M256 256C312 256 322 150 384 150" stroke="#f4b18f"/><path d="M256 256C312 256 322 362 384 362" stroke="#ee7d52"/></g><circle cx="256" cy="256" r="58" fill="#ee7d52"/><g fill="#eef1f6"><circle cx="128" cy="150" r="30"/><circle cx="128" cy="362" r="30"/><circle cx="384" cy="150" r="30"/><circle cx="384" cy="362" r="30"/></g></svg>
+      Vernola <small class="byj" style="margin-left:6px;color:#aab3c7">by <span data-j13></span></small>
+    </a>
+    <nav class="rv top" style="--d:0.05s">
+      <a href="#features" data-t="navF"></a>
+      <a href="#pricing" data-t="navP"></a>
+      <a href="#faq" data-t="navQ"></a>
+    </nav>
+    <div class="rv lang" role="group" aria-label="Language" style="--d:.1s">
+      <button data-l="uk">UA</button><button data-l="en">EN</button><button data-l="ru">RU</button><button data-l="es">ES</button>
+    </div>
+    <a class="rv btn btn-acc" href="#download" data-t="navD" style="--d:0.15s"></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="rv badge" data-t="badge" style="--d:0.05s"></span>
+      <h1 class="rv" style="--d:.12s" data-t="h1"></h1>
+      <p class="rv lead" data-t="lead" style="--d:0.2s"></p>
+      <div class="rv cta" style="--d:0.28s">
+        <a class="btn btn-acc" id="mainDl" href="#download"><span class="osIcon"></span><span id="mainDlTxt"></span></a>
+        <a class="btn btn-ghost" href="#features" data-t="more"></a>
+      </div>
+      <p class="rv meta" style="--d:0.34s"><span class="byj">by <span data-j13></span></span> · <span data-t="meta"></span> · <a href="#download" data-t="otherOs"></a></p>
+    </div>
+    <div class="rv shot" aria-hidden="true" style="--d:0.22s">
+      <div class="bar"><i></i><i></i><i></i><span data-t="winTitle"></span></div>
+      <div class="canvas">
+        <svg class="lines" viewBox="0 0 100 62.5" preserveAspectRatio="none">
+          <g fill="none" stroke-width=".45">
+            <path d="M42 31 C32 31 30 13 20 13" stroke="#8a6f9e"/>
+            <path d="M42 31 C32 31 30 49 20 49" stroke="#4f8a7d"/>
+            <path d="M58 31 C66 31 66 13 76 13" stroke="#e0693d"/>
+            <path d="M58 31 C64 31 62 45 63 45" stroke="#5f6f8a"/>
+            <path class="route" d="M63 45 L85 45" stroke="#ee7d52" stroke-width=".8" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="nd root" style="left:50%;top:50%" data-t="nRoot"></div>
+        <div class="nd" style="left:20%;top:21%;--c:#8a6f9e;animation-delay:.1s"><span data-t="nLearn"></span><small data-t="nLearnS"></small></div>
+        <div class="nd" style="left:20%;top:78%;--c:#4f8a7d;animation-delay:.2s"><span data-t="nTeam"></span><small data-t="nTeamS"></small></div>
+        <div class="nd" style="left:77%;top:21%;--c:#e0693d;animation-delay:.3s"><span data-t="nMoney"></span><small>€ 12 400</small></div>
+        <div class="nd" style="left:63%;top:72%;--c:#5f6f8a;animation-delay:.4s" data-t="nStock"></div>
+        <div class="nd" style="left:86%;top:72%;--c:#5f6f8a;animation-delay:.5s" data-t="nShop"></div>
+        <div class="truck"></div>
+        <div class="chip"><b>UA</b><b>EN</b><b>3D</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <p class="eyebrow" data-t="fE"></p>
+    <h2 data-t="fH"></h2>
+    <p class="sub" data-t="fSub"></p>
+    <div class="grid g4" id="feat"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow" data-t="sE"></p>
+    <h2 data-t="sH"></h2>
+    <p class="sub" data-t="sSub"></p>
+    <div class="grid g3 steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#ffb08f" data-t="oE"></p>
+    <h2 data-t="oH"></h2>
+    <p class="sub" data-t="oSub"></p>
+    <div class="grid g3" id="off"></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <p class="eyebrow" data-t="pE"></p>
+    <h2 data-t="pH"></h2>
+    <p class="sub" data-t="pSub"></p>
+    <div class="grid g2">
+      <div class="card plan">
+        <h3 data-t="p1"></h3>
+        <div class="price"><b data-t="p1p"></b><span class="muted" data-t="p1n"></span></div>
+        <p class="muted" style="margin:0" data-t="p1d"></p>
+        <ul id="p1l"></ul>
+        <a class="btn btn-line" href="#download" data-t="p1b"></a>
+      </div>
+      <div class="card plan hot">
+        <span class="tag" data-t="p2tag"></span>
+        <h3>PRO+</h3>
+        <div class="price"><b>€4,99</b><span class="muted" data-t="p2n"></span></div>
+        <p class="muted" style="margin:0" data-t="p2d"></p>
+        <ul id="p2l"></ul>
+        <a class="btn btn-acc" href="#download" data-t="p2b"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <p class="eyebrow" data-t="dE"></p>
+    <h2 data-t="dH"></h2>
+    <p class="sub" data-t="dSub"></p>
+    <div class="mobile-note" id="mob"><div data-t="mob"></div><button class="btn btn-dark" id="copyLink" data-t="copy"></button></div>
+    <div class="grid g3">
+      <div class="card dl" data-os="win">
+        <span class="rec-badge" data-t="rec"></span>
+        <div class="os"><svg viewBox="0 0 24 24" fill="#2b6cb0" aria-hidden="true"><path d="M3 5.5 10.4 4.5v7H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.4z"/></svg><div><h3>Windows</h3><p class="req" data-t="winReq"></p></div></div>
+        <div class="row">
+          <a class="btn btn-dark" data-file="Vernola-Setup.exe" href="#"><span data-t="dlBtn"></span><span style="opacity:.6">.exe</span></a>
+        </div>
+      </div>
+      <div class="card dl" data-os="mac">
+        <span class="rec-badge" data-t="rec"></span>
+        <div class="os"><svg viewBox="0 0 24 24" fill="#23253a" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg><div><h3>macOS</h3><p class="req" data-t="macReq"></p></div></div>
+        <div class="row">
+          <a class="btn btn-dark" data-file="Vernola-mac.dmg" href="#"><span data-t="dlBtn"></span><span style="opacity:.6">.dmg</span></a>
+        </div>
+      </div>
+      <div class="card dl" data-os="web">
+        <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="#ee7d52" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><div><h3 data-t="webT"></h3><p class="req" data-t="webReq"></p></div></div>
+        <div class="row">
+          <a class="btn btn-line" href="https://claude.ai/artifact/39dpUjw3XQhALPSeA9B6F5" target="_blank" rel="noopener" data-t="webBtn"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card help">
+      <h3 style="margin:0 0 6px;font-size:20px" data-t="hH"></h3>
+      <p class="muted" style="margin:0 0 16px" data-t="hSub"></p>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="win" aria-selected="true">Windows</button>
+        <button role="tab" data-tab="mac" aria-selected="false">macOS</button>
+      </div>
+      <ol id="helpList"></ol>
+      <p class="note" data-t="hNote"></p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:72px">
+  <div class="wrap" style="max-width:860px">
+    <p class="eyebrow" data-t="qE"></p>
+    <h2 data-t="qH" style="margin-bottom:28px"></h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-t="zH"></h2>
+    <p class="sub" data-t="zSub"></p>
+    <div class="cta"><a class="btn btn-acc" href="#download" data-t="navD" style="min-height:56px;font-size:17px;padding:0 28px"></a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="byj" style="gap:12px;font-weight:600"><span data-j13 style="--h:22px"></span><span>Vernola by j13 · © <span id="yr"></span></span></span>
+    <span><a href="#features" data-t="navF"></a><a href="#pricing" data-t="navP"></a><a href="#download" data-t="navD"></a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ===== Куди ведуть кнопки завантаження =====
+// Впишіть "ваш-логін/vernola-desktop" після першого релізу на GitHub.
+const GITHUB_REPO = "rkpvrkddsb-sketch/vernola";
+const dlUrl = f => GITHUB_REPO ? `https://github.com/${GITHUB_REPO}/releases/latest/download/${f}` : "";
+
+const ICON = {
+  map:'<path d="M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M5 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 20m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M6.6 7.2 10 10.6M17.4 7.2 14 10.6M12 14.5V18"/>',
+  learn:'<path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5M21 8v6"/>',
+  play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
+  cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  lang:'<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5.5 7M11 5c-.6 3.5-3 6.5-6.5 8"/><path d="M13 20l4-9 4 9M14.4 17h5.2"/>',
+  team:'<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.9.1 5.5 1.8 5.5 4.8"/>',
+  table:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11M15 9v11"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  wifi:'<path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M14.7 10.4A10 10 0 0 1 19 13M2 8.8a15 15 0 0 1 4.4-2.6M10.7 5.1A15 15 0 0 1 22 8.8"/><circle cx="12" cy="20" r=".6"/>',
+  ai:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  save:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+};
+const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const OSI = {
+  win:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.4 4.5v7H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.4z"/></svg>',
+  mac:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>'
+};
+
+const T = {
+uk:{navF:"Можливості",navP:"Тарифи",navQ:"Питання",navD:"Завантажити",
+badge:"Програма для Windows і Mac",h1:"Карти, які вчать.",
+lead:"Розкладайте будь-яку тему на гілки, вчіться по карті й показуйте процеси в русі. Працює офлайн, дані лишаються на вашому комп'ютері.",
+more:"Що вміє",meta:"Безкоштовно · ≈100 МБ · v1.0",otherOs:"Інші системи",dlFor:"Завантажити для",dlMob:"Завантажити на комп'ютер",
+winTitle:"Vernola — Мій бізнес",nRoot:"Мій бізнес",nLearn:"Навчання",nLearnS:"12 карток",nTeam:"Команда",nTeamS:"4 людини",nMoney:"Гроші",nStock:"Склад",nShop:"Магазин",
+fE:"Можливості",fH:"Усе, щоб знання працювали",fSub:"Від нотаток і навчання до логістики й командних процесів. Одна програма, яка підлаштовується під вашу задачу.",
+F:[["map","Карти й гілки","Будь-яка тема розкладається на блоки, гілки й зв'язки. Перетягуйте, групуйте, шукайте."],
+["learn","Навчання по карті","Картки з інтервальним повторенням, режим іспиту та звіт про прогрес."],
+["play","Сценарії-анімації","Блоки рухаються за таймлайном: поставка → оплата → доставка. Можна записати відео для соцмереж."],
+["cube","3D-режим","Облітайте карту в 3D, вмикайте видимість бар'єрів і записуйте відео обльоту."],
+["lang","Кілька мов в одній карті","Українська, англійська, російська, іспанська. Перемикання в один клік."],
+["team","Команда й бар'єри","Діліться картами, обмежуйте доступ до гілок бар'єрами з датою або паролем."],
+["table","PRO-режим","Таблиця, дошка, таймлайн і поля з числами. Карта, яка рахує."],
+["ai","AI за бажанням","Підключіть свій ключ AI, і він допомагатиме будувати та перекладати карти. Без нього все теж працює."]],
+sE:"Як це працює",sH:"Три кроки до першої карти",sSub:"Вбудоване навчання проведе вас за 2 хвилини.",
+S:[["Встановіть програму","Завантажте інсталятор для Windows або Mac і відкрийте його."],["Створіть карту","Почніть з центральної теми або з готового шаблону."],["Вчіться й показуйте","Повторюйте картки, запускайте сценарії, діліться з командою."]],
+oE:"Ваші дані — ваші",oH:"Працює без інтернету",oSub:"Vernola — повноцінна програма, а не сайт. Усе зберігається локально.",
+O:[["wifi","Офлайн","Відкривайте й редагуйте карти в літаку, у дорозі, де завгодно."],["lock","Приватно","Карти й ключі AI зберігаються тільки на вашому комп'ютері."],["save","Резервні копії","Одна кнопка, і всі карти в одному файлі. Відновлення так само просте."]],
+pE:"Тарифи",pH:"Безкоштовно назавжди. PRO+ для тих, кому більше",pSub:"Усі основні функції й PRO-режим безкоштовні. PRO+ розширює ті самі інструменти.",
+p1:"Vernola + PRO",p1p:"0 €",p1n:"назавжди",p1d:"Для навчання, нотаток і роботи.",p1b:"Завантажити",
+P1:["Необмежена кількість карт","Навчання, картки, сценарії, 3D","Кілька мов в одній карті","PRO-режим: таблиця, дошка, числа","Історія змін за 30 днів","Резервні копії"],
+p2tag:"Більше можливостей",p2n:"/ місяць",p2d:"Ті самі функції, але глибше.",p2b:"Спробувати PRO+",
+P2:["Формули: «Прибуток = Ціна − Собівартість»","Таймлайн і збережені вигляди","Відео без водяного знаку, 3D-відео","PNG 4×, SVG, прозорий фон","Іспит з історією результатів","Бар'єри з паролем і датою","Автопереклад карти","Повна історія змін з порівнянням"],
+dE:"Завантаження",dH:"Завантажити Vernola",dSub:"Оберіть свою систему. Встановлення займає менше хвилини.",
+rec:"Для вашого комп'ютера",dlBtn:"Завантажити",winReq:"Windows 10 і 11 (64-біт)",macReq:"macOS 10.15 і новіше · Intel та Apple Silicon",
+webT:"Веб-версія",webReq:"Без встановлення, прямо в браузері",webBtn:"Відкрити в браузері",
+mob:"Vernola — програма для комп'ютера. Надішліть собі посилання і відкрийте його на Windows або Mac.",copy:"Скопіювати посилання",copied:"Посилання скопійовано",
+hH:"Перший запуск",hSub:"Поки що програма без цифрового підпису, тому система може попередити один раз. Це нормально.",
+HW:["Відкрийте завантажений файл Vernola-Setup.","Якщо з'явилось «Windows захистив ваш ПК» — натисніть «Докладніше».","Натисніть «Виконати однаково» і пройдіть встановлення.","Vernola з'явиться на робочому столі та в меню «Пуск»."],
+HM:["Відкрийте Vernola-mac.dmg і перетягніть Vernola в «Програми».","Запустіть Vernola. Якщо macOS попередить — натисніть «Готово».","Відкрийте Системні параметри → Конфіденційність і безпека.","Унизу натисніть «Усе одно відкрити». Більше питати не буде."],
+hNote:"Попередження зникне, щойно програма отримає цифровий підпис.",
+qE:"Питання",qH:"Часті питання",
+Q:[["Це справді безкоштовно?","Так. Vernola та PRO-режим безкоштовні без обмежень у часі. Платна лише підписка PRO+ за €4,99 на місяць."],
+["Де зберігаються мої карти?","На вашому комп'ютері, у папці програми. Ми їх не бачимо. Зробити резервну копію можна в Акаунт → Ваші дані."],
+["Чи потрібен інтернет?","Ні. Інтернет потрібен лише для AI (якщо ви його підключили) та для завантаження оновлень."],
+["Як підключити AI?","У налаштуваннях AI вставте свій ключ (наприклад, Anthropic або OpenAI). Ключ зберігається тільки на вашому пристрої."],
+["Як перенести карти на інший комп'ютер?","Збережіть резервну копію в одній програмі й відновіть її в іншій. Синхронізація через акаунт з'явиться в онлайн-версії."],
+["Чи буде версія для телефону?","Зараз головна платформа — комп'ютери. На телефоні можна відкрити веб-версію."],
+["Чому Windows або Mac попереджає при встановленні?","Програма ще не має платного цифрового підпису. Вона безпечна — інструкція вище показує, як відкрити її з першого разу."]],
+zH:"Почніть свою першу карту",zSub:"Безкоштовно, офлайн, на вашому комп'ютері.",foot:"Vernola — продукт J13",soon:"Перший реліз уже готується — посилання з'явиться найближчим часом."},
+
+en:{navF:"Features",navP:"Pricing",navQ:"FAQ",navD:"Download",
+badge:"An app for Windows and Mac",h1:"Maps that teach.",
+lead:"Break any topic into branches, learn from the map and show processes in motion. Works offline, your data stays on your computer.",
+more:"What it does",meta:"Free · ≈100 MB · v1.0",otherOs:"Other systems",dlFor:"Download for",dlMob:"Get it for your computer",
+winTitle:"Vernola — My business",nRoot:"My business",nLearn:"Learning",nLearnS:"12 cards",nTeam:"Team",nTeamS:"4 people",nMoney:"Money",nStock:"Warehouse",nShop:"Shop",
+fE:"Features",fH:"Everything you need to put knowledge to work",fSub:"From notes and learning to logistics and team processes. One app that adapts to your task.",
+F:[["map","Maps and branches","Break any topic into blocks, branches and links. Drag, group, search."],
+["learn","Learn from the map","Spaced-repetition cards, exam mode and a progress report."],
+["play","Animated scenarios","Blocks move along a timeline: supply → payment → delivery. Record a video for social media."],
+["cube","3D mode","Fly around your map in 3D, show barriers and record a fly-through video."],
+["lang","Several languages, one map","Ukrainian, English, Russian, Spanish. Switch in one click."],
+["team","Team and barriers","Share maps and restrict branches with barriers that open on a date or with a password."],
+["table","PRO mode","Table, board, timeline and number fields. A map that calculates."],
+["ai","AI if you want it","Connect your own AI key to help build and translate maps. Everything works without it too."]],
+sE:"How it works",sH:"Three steps to your first map",sSub:"The built-in tutorial walks you through in 2 minutes.",
+S:[["Install the app","Download the installer for Windows or Mac and open it."],["Create a map","Start from a central topic or a ready template."],["Learn and present","Review cards, run scenarios, share with your team."]],
+oE:"Your data is yours",oH:"Works without the internet",oSub:"Vernola is a real app, not a website. Everything is stored locally.",
+O:[["wifi","Offline","Open and edit maps on a plane, on the road, anywhere."],["lock","Private","Maps and AI keys are stored only on your computer."],["save","Backups","One button puts all your maps in one file. Restoring is just as easy."]],
+pE:"Pricing",pH:"Free forever. PRO+ for those who need more",pSub:"All core features and PRO mode are free. PRO+ extends the same tools.",
+p1:"Vernola + PRO",p1p:"€0",p1n:"forever",p1d:"For learning, notes and work.",p1b:"Download",
+P1:["Unlimited maps","Learning, cards, scenarios, 3D","Several languages in one map","PRO mode: table, board, numbers","30-day change history","Backups"],
+p2tag:"More power",p2n:"/ month",p2d:"The same features, deeper.",p2b:"Try PRO+",
+P2:["Formulas: “Profit = Price − Cost”","Timeline and saved views","Videos without watermark, 3D video","PNG 4×, SVG, transparent background","Exams with result history","Barriers with password and date","Auto-translate a map","Full change history with diff"],
+dE:"Download",dH:"Download Vernola",dSub:"Pick your system. Installation takes under a minute.",
+rec:"For your computer",dlBtn:"Download",winReq:"Windows 10 and 11 (64-bit)",macReq:"macOS 10.15 or later · Intel and Apple Silicon",
+webT:"Web version",webReq:"No install, right in the browser",webBtn:"Open in browser",
+mob:"Vernola is a desktop app. Send yourself the link and open it on Windows or Mac.",copy:"Copy link",copied:"Link copied",
+hH:"First launch",hSub:"The app isn't digitally signed yet, so your system may warn you once. That's expected.",
+HW:["Open the downloaded Vernola-Setup file.","If you see “Windows protected your PC”, click “More info”.","Click “Run anyway” and complete the setup.","Vernola appears on your desktop and in the Start menu."],
+HM:["Open Vernola-mac.dmg and drag Vernola into Applications.","Launch Vernola. If macOS warns you, click “Done”.","Open System Settings → Privacy & Security.","At the bottom click “Open Anyway”. It won't ask again."],
+hNote:"The warning will disappear once the app is digitally signed.",
+qE:"FAQ",qH:"Frequently asked questions",
+Q:[["Is it really free?","Yes. Vernola and PRO mode are free with no time limit. Only the PRO+ subscription is paid: €4.99 per month."],
+["Where are my maps stored?","On your computer, in the app folder. We can't see them. Make a backup in Account → Your data."],
+["Do I need the internet?","No. You only need it for AI (if you connect it) and to download updates."],
+["How do I connect AI?","Paste your own key (e.g. Anthropic or OpenAI) in the AI settings. The key stays only on your device."],
+["How do I move maps to another computer?","Save a backup in one app and restore it in the other. Account sync is coming with the online version."],
+["Will there be a phone version?","Computers are the main platform for now. On a phone you can open the web version."],
+["Why does Windows or Mac warn me during install?","The app doesn't have a paid digital signature yet. It's safe — the steps above show how to open it the first time."]],
+zH:"Start your first map",zSub:"Free, offline, on your computer.",foot:"Vernola — a J13 product",soon:"The first release is on its way — the link will appear soon."},
+
+ru:{navF:"Возможности",navP:"Тарифы",navQ:"Вопросы",navD:"Скачать",
+badge:"Программа для Windows и Mac",h1:"Карты, которые учат.",
+lead:"Раскладывайте любую тему на ветки, учитесь по карте и показывайте процессы в движении. Работает офлайн, данные остаются на вашем компьютере.",
+more:"Что умеет",meta:"Бесплатно · ≈100 МБ · v1.0",otherOs:"Другие системы",dlFor:"Скачать для",dlMob:"Скачать на компьютер",
+winTitle:"Vernola — Мой бизнес",nRoot:"Мой бизнес",nLearn:"Обучение",nLearnS:"12 карточек",nTeam:"Команда",nTeamS:"4 человека",nMoney:"Деньги",nStock:"Склад",nShop:"Магазин",
+fE:"Возможности",fH:"Всё, чтобы знания работали",fSub:"От заметок и обучения до логистики и командных процессов. Одна программа, которая подстраивается под вашу задачу.",
+F:[["map","Карты и ветки","Любая тема раскладывается на блоки, ветки и связи. Перетаскивайте, группируйте, ищите."],
+["learn","Обучение по карте","Карточки с интервальным повторением, режим экзамена и отчёт о прогрессе."],
+["play","Сценарии-анимации","Блоки движутся по таймлайну: поставка → оплата → доставка. Можно записать видео для соцсетей."],
+["cube","3D-режим","Облетайте карту в 3D, включайте видимость барьеров и записывайте видео облёта."],
+["lang","Несколько языков в одной карте","Украинский, английский, русский, испанский. Переключение в один клик."],
+["team","Команда и барьеры","Делитесь картами, ограничивайте доступ к веткам барьерами с датой или паролем."],
+["table","PRO-режим","Таблица, доска, таймлайн и поля с числами. Карта, которая считает."],
+["ai","AI по желанию","Подключите свой ключ AI, и он поможет строить и переводить карты. Без него всё тоже работает."]],
+sE:"Как это работает",sH:"Три шага к первой карте",sSub:"Встроенное обучение проведёт вас за 2 минуты.",
+S:[["Установите программу","Скачайте установщик для Windows или Mac и откройте его."],["Создайте карту","Начните с центральной темы или с готового шаблона."],["Учитесь и показывайте","Повторяйте карточки, запускайте сценарии, делитесь с командой."]],
+oE:"Ваши данные — ваши",oH:"Работает без интернета",oSub:"Vernola — полноценная программа, а не сайт. Всё хранится локально.",
+O:[["wifi","Офлайн","Открывайте и редактируйте карты в самолёте, в дороге, где угодно."],["lock","Приватно","Карты и ключи AI хранятся только на вашем компьютере."],["save","Резервные копии","Одна кнопка — и все карты в одном файле. Восстановление так же просто."]],
+pE:"Тарифы",pH:"Бесплатно навсегда. PRO+ для тех, кому больше",pSub:"Все основные функции и PRO-режим бесплатны. PRO+ расширяет те же инструменты.",
+p1:"Vernola + PRO",p1p:"0 €",p1n:"навсегда",p1d:"Для обучения, заметок и работы.",p1b:"Скачать",
+P1:["Неограниченное количество карт","Обучение, карточки, сценарии, 3D","Несколько языков в одной карте","PRO-режим: таблица, доска, числа","История изменений за 30 дней","Резервные копии"],
+p2tag:"Больше возможностей",p2n:"/ месяц",p2d:"Те же функции, но глубже.",p2b:"Попробовать PRO+",
+P2:["Формулы: «Прибыль = Цена − Себестоимость»","Таймлайн и сохранённые виды","Видео без водяного знака, 3D-видео","PNG 4×, SVG, прозрачный фон","Экзамен с историей результатов","Барьеры с паролем и датой","Автоперевод карты","Полная история изменений со сравнением"],
+dE:"Загрузка",dH:"Скачать Vernola",dSub:"Выберите свою систему. Установка занимает меньше минуты.",
+rec:"Для вашего компьютера",dlBtn:"Скачать",winReq:"Windows 10 и 11 (64-бит)",macReq:"macOS 10.15 и новее · Intel и Apple Silicon",
+webT:"Веб-версия",webReq:"Без установки, прямо в браузере",webBtn:"Открыть в браузере",
+mob:"Vernola — программа для компьютера. Отправьте себе ссылку и откройте её на Windows или Mac.",copy:"Скопировать ссылку",copied:"Ссылка скопирована",
+hH:"Первый запуск",hSub:"Пока программа без цифровой подписи, поэтому система может предупредить один раз. Это нормально.",
+HW:["Откройте скачанный файл Vernola-Setup.","Если появилось «Windows защитила ваш компьютер» — нажмите «Подробнее».","Нажмите «Выполнить в любом случае» и пройдите установку.","Vernola появится на рабочем столе и в меню «Пуск»."],
+HM:["Откройте Vernola-mac.dmg и перетащите Vernola в «Программы».","Запустите Vernola. Если macOS предупредит — нажмите «Готово».","Откройте Системные настройки → Конфиденциальность и безопасность.","Внизу нажмите «Всё равно открыть». Больше спрашивать не будет."],
+hNote:"Предупреждение исчезнет, как только программа получит цифровую подпись.",
+qE:"Вопросы",qH:"Частые вопросы",
+Q:[["Это правда бесплатно?","Да. Vernola и PRO-режим бесплатны без ограничений по времени. Платная только подписка PRO+ за €4,99 в месяц."],
+["Где хранятся мои карты?","На вашем компьютере, в папке программы. Мы их не видим. Сделать резервную копию можно в Аккаунт → Ваши данные."],
+["Нужен ли интернет?","Нет. Интернет нужен только для AI (если вы его подключили) и для загрузки обновлений."],
+["Как подключить AI?","В настройках AI вставьте свой ключ (например, Anthropic или OpenAI). Ключ хранится только на вашем устройстве."],
+["Как перенести карты на другой компьютер?","Сохраните резервную копию в одной программе и восстановите в другой. Синхронизация через аккаунт появится в онлайн-версии."],
+["Будет ли версия для телефона?","Сейчас главная платформа — компьютеры. На телефоне можно открыть веб-версию."],
+["Почему Windows или Mac предупреждает при установке?","У программы пока нет платной цифровой подписи. Она безопасна — инструкция выше показывает, как открыть её с первого раза."]],
+zH:"Начните свою первую карту",zSub:"Бесплатно, офлайн, на вашем компьютере.",foot:"Vernola — продукт J13",soon:"Первый релиз уже готовится — ссылка появится в ближайшее время."},
+
+es:{navF:"Funciones",navP:"Precios",navQ:"Preguntas",navD:"Descargar",
+badge:"Una app para Windows y Mac",h1:"Mapas que enseñan.",
+lead:"Divide cualquier tema en ramas, aprende con el mapa y muestra procesos en movimiento. Funciona sin conexión y tus datos se quedan en tu ordenador.",
+more:"Qué hace",meta:"Gratis · ≈100 MB · v1.0",otherOs:"Otros sistemas",dlFor:"Descargar para",dlMob:"Descárgala en tu ordenador",
+winTitle:"Vernola — Mi negocio",nRoot:"Mi negocio",nLearn:"Aprendizaje",nLearnS:"12 tarjetas",nTeam:"Equipo",nTeamS:"4 personas",nMoney:"Dinero",nStock:"Almacén",nShop:"Tienda",
+fE:"Funciones",fH:"Todo para que el conocimiento trabaje",fSub:"De notas y aprendizaje a logística y procesos de equipo. Una app que se adapta a tu tarea.",
+F:[["map","Mapas y ramas","Divide cualquier tema en bloques, ramas y conexiones. Arrastra, agrupa, busca."],
+["learn","Aprende con el mapa","Tarjetas con repetición espaciada, modo examen e informe de progreso."],
+["play","Escenarios animados","Los bloques se mueven en una línea de tiempo: suministro → pago → entrega. Graba un vídeo para redes."],
+["cube","Modo 3D","Recorre tu mapa en 3D, muestra las barreras y graba un vídeo del recorrido."],
+["lang","Varios idiomas, un mapa","Ucraniano, inglés, ruso, español. Cambia con un clic."],
+["team","Equipo y barreras","Comparte mapas y limita ramas con barreras que se abren en una fecha o con contraseña."],
+["table","Modo PRO","Tabla, tablero, línea de tiempo y campos numéricos. Un mapa que calcula."],
+["ai","IA si la quieres","Conecta tu propia clave de IA para construir y traducir mapas. Todo funciona también sin ella."]],
+sE:"Cómo funciona",sH:"Tres pasos hasta tu primer mapa",sSub:"El tutorial integrado te guía en 2 minutos.",
+S:[["Instala la app","Descarga el instalador para Windows o Mac y ábrelo."],["Crea un mapa","Empieza con un tema central o una plantilla."],["Aprende y presenta","Repasa tarjetas, lanza escenarios, comparte con tu equipo."]],
+oE:"Tus datos son tuyos",oH:"Funciona sin internet",oSub:"Vernola es una app de verdad, no una web. Todo se guarda localmente.",
+O:[["wifi","Sin conexión","Abre y edita mapas en un avión, de viaje, donde sea."],["lock","Privado","Los mapas y las claves de IA se guardan solo en tu ordenador."],["save","Copias de seguridad","Un botón y todos tus mapas en un archivo. Restaurar es igual de fácil."]],
+pE:"Precios",pH:"Gratis para siempre. PRO+ para quien necesita más",pSub:"Todas las funciones básicas y el modo PRO son gratis. PRO+ amplía las mismas herramientas.",
+p1:"Vernola + PRO",p1p:"0 €",p1n:"para siempre",p1d:"Para aprender, tomar notas y trabajar.",p1b:"Descargar",
+P1:["Mapas ilimitados","Aprendizaje, tarjetas, escenarios, 3D","Varios idiomas en un mapa","Modo PRO: tabla, tablero, números","Historial de 30 días","Copias de seguridad"],
+p2tag:"Más potencia",p2n:"/ mes",p2d:"Las mismas funciones, más a fondo.",p2b:"Probar PRO+",
+P2:["Fórmulas: «Beneficio = Precio − Coste»","Línea de tiempo y vistas guardadas","Vídeos sin marca de agua, vídeo 3D","PNG 4×, SVG, fondo transparente","Exámenes con historial","Barreras con contraseña y fecha","Traducción automática del mapa","Historial completo con comparación"],
+dE:"Descarga",dH:"Descargar Vernola",dSub:"Elige tu sistema. La instalación tarda menos de un minuto.",
+rec:"Para tu ordenador",dlBtn:"Descargar",winReq:"Windows 10 y 11 (64 bits)",macReq:"macOS 10.15 o posterior · Intel y Apple Silicon",
+webT:"Versión web",webReq:"Sin instalar, en el navegador",webBtn:"Abrir en el navegador",
+mob:"Vernola es una app de escritorio. Envíate el enlace y ábrelo en Windows o Mac.",copy:"Copiar enlace",copied:"Enlace copiado",
+hH:"Primer inicio",hSub:"La app aún no tiene firma digital, así que el sistema puede avisarte una vez. Es normal.",
+HW:["Abre el archivo Vernola-Setup descargado.","Si aparece «Windows protegió su PC», pulsa «Más información».","Pulsa «Ejecutar de todas formas» y completa la instalación.","Vernola aparecerá en el escritorio y en el menú Inicio."],
+HM:["Abre Vernola-mac.dmg y arrastra Vernola a Aplicaciones.","Abre Vernola. Si macOS avisa, pulsa «OK».","Abre Ajustes del Sistema → Privacidad y seguridad.","Abajo pulsa «Abrir igualmente». No volverá a preguntar."],
+hNote:"El aviso desaparecerá cuando la app tenga firma digital.",
+qE:"Preguntas",qH:"Preguntas frecuentes",
+Q:[["¿De verdad es gratis?","Sí. Vernola y el modo PRO son gratis sin límite de tiempo. Solo la suscripción PRO+ es de pago: 4,99 € al mes."],
+["¿Dónde se guardan mis mapas?","En tu ordenador, en la carpeta de la app. No podemos verlos. Haz una copia en Cuenta → Tus datos."],
+["¿Necesito internet?","No. Solo para la IA (si la conectas) y para descargar actualizaciones."],
+["¿Cómo conecto la IA?","Pega tu propia clave (p. ej. Anthropic u OpenAI) en los ajustes de IA. La clave se queda solo en tu dispositivo."],
+["¿Cómo paso mis mapas a otro ordenador?","Guarda una copia en una app y restáurala en la otra. La sincronización con cuenta llegará con la versión online."],
+["¿Habrá versión para móvil?","Por ahora la plataforma principal son los ordenadores. En el móvil puedes abrir la versión web."],
+["¿Por qué Windows o Mac avisa al instalar?","La app aún no tiene una firma digital de pago. Es segura: los pasos de arriba muestran cómo abrirla la primera vez."]],
+zH:"Empieza tu primer mapa",zSub:"Gratis, sin conexión, en tu ordenador.",foot:"Vernola — un producto de J13",soon:"La primera versión está en camino: el enlace aparecerá pronto."}
+};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+function detectOS(){
+  const ua = navigator.userAgent, p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  if (/Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/.test(p) && navigator.maxTouchPoints > 1)) return "mobile";
+  if (/Mac/i.test(p) || /Mac OS X/.test(ua)) return "mac";
+  if (/Win/i.test(p) || /Windows/.test(ua)) return "win";
+  return "other";
+}
+const OS = detectOS();
+let lang = "uk", helpTab = OS === "mac" ? "mac" : "win";
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  $$("[data-t]").forEach(el => { const v = t[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
+  $$(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  $("#feat").innerHTML = t.F.map(([i,h,p]) => `<div class="card"><div class="ic">${ico(i)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+  $("#steps").innerHTML = t.S.map(([h,p]) => `<div class="step"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+  $("#off").innerHTML = t.O.map(([i,h,p]) => `<div class="card"><div class="ic">${ico(i)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+  const li = a => a.map(x => `<li>${ico("check")}<span>${esc(x)}</span></li>`).join("");
+  $("#p1l").innerHTML = li(t.P1); $("#p2l").innerHTML = li(t.P2);
+  $("#faqList").innerHTML = t.Q.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  $("#helpList").innerHTML = (helpTab === "mac" ? t.HM : t.HW).map(x => `<li>${esc(x)}</li>`).join("");
+  $$(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === helpTab));
+  // main button
+  const m = $("#mainDl");
+  if (OS === "win" || OS === "mac") {
+    m.querySelector(".osIcon").innerHTML = OSI[OS];
+    $("#mainDlTxt").textContent = `${t.dlFor} ${OS === "mac" ? "Mac" : "Windows"}`;
+    m.dataset.file = OS === "mac" ? "Vernola-mac.dmg" : "Vernola-Setup.exe";
+  } else {
+    m.querySelector(".osIcon").innerHTML = "";
+    $("#mainDlTxt").textContent = OS === "mobile" ? t.dlMob : t.navD;
+    delete m.dataset.file;
+  }
+  $$("[data-file]").forEach(a => { const u = dlUrl(a.dataset.file); a.href = u || "#download"; });
+}
+
+function toast(msg){ const el = $("#toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 3200); }
+
+document.addEventListener("click", e => {
+  const l = e.target.closest(".lang button"); if (l) { lang = l.dataset.l; try { localStorage.setItem("vernola-site-lang", lang); } catch (_) {} render(); return; }
+  const tb = e.target.closest(".tabs button"); if (tb) { helpTab = tb.dataset.tab; render(); return; }
+  const f = e.target.closest("[data-file]");
+  if (f && !GITHUB_REPO) { e.preventDefault(); toast(T[lang].soon); document.getElementById("download").scrollIntoView({behavior:"smooth"}); return; }
+  if (f && f.id !== "mainDl") { helpTab = /dmg$/.test(f.dataset.file) ? "mac" : "win"; setTimeout(render, 50); }
+});
+$("#copyLink").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(location.href.split("#")[0]); toast(T[lang].copied); }
+  catch (_) { toast(location.href.split("#")[0]); }
+});
+
+try { const s = localStorage.getItem("vernola-site-lang"); if (s && T[s]) lang = s; else { const n = (navigator.language || "").slice(0,2); if (T[n]) lang = n; } } catch (_) {}
+if (OS === "win" || OS === "mac") document.querySelector(`.dl[data-os="${OS}"]`).classList.add("rec");
+if (OS === "mobile") $("#mob").style.display = "block";
+$("#yr").textContent = new Date().getFullYear();
+// ===== j13 logo =====
+const J13P={dot:"M188 57.5L226 11L182 14.5L142.5 65.5L188 57.5Z",
+ w:["M132 88L171 94L75.9615 239.5H0V199.5H50.641L132 88Z","M199.848 57.8908L288.5 7L124.796 240H84.5L179.196 92.8158L90 79L199.848 57.8908Z","M296.834 6.5L376.5 0L306.5 139.5L301 244H131L171 185L240 212L261.5 144H199L233 97L272.5 117.5L313.5 44L253.5 67.5L280 29L296.834 6.5Z"]};
+function j13Logo(id){
+  const all=f=>`<path d="${J13P.dot}"${f?` fill="${f}"`:''}/>`+J13P.w.map(d=>`<path d="${d}"/>`).join(""), vb='viewBox="0 0 377 244" aria-hidden="true"';
+  const g=(cls,flt)=>`<path class="${cls}" d="${J13P.dot}" filter="url(#${flt})"/>`;
+  return `<span class="j13-logo" role="img" aria-label="j13">`+
+  `<svg class="wm-ghost wm-ghost-y" ${vb}><g fill="#fcee0a">${all()}</g></svg>`+
+  `<svg class="wm-ghost wm-ghost-c" ${vb}><g fill="#2b7fff">${all()}</g></svg>`+
+  `<svg class="wm-ghost wm-slice" ${vb}><g fill="currentColor">${all("#ff2a3a")}</g></svg>`+
+  `<svg class="wm-implant" ${vb}><defs><filter id="g1${id}" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="40"/></filter><filter id="g3${id}" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="20"/></filter><filter id="g2${id}" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="8"/></filter></defs><g>${g("wm-glow","g1"+id)}${g("wm-glow","g1"+id)}${g("wm-glow","g3"+id)}${g("wm-glow","g2"+id)}<path class="wm-dot" d="${J13P.dot}"/></g></svg>`+
+  `<svg class="wordmark" ${vb}><g fill="currentColor">${J13P.w.map(d=>`<path d="${d}"/>`).join("")}</g></svg></span>`;
+}
+document.querySelectorAll("[data-j13]").forEach((el,i)=>{el.outerHTML=j13Logo("L"+i).replace('class="j13-logo"',`class="j13-logo"${el.style.getPropertyValue("--h")?` style="--j13-h:${el.style.getPropertyValue("--h")}"`:''}`);});
+const J13RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function j13Animate(logo,n,first){
+  if(J13RM)return;
+  if(first==null)(function flicker(){let k=2+Math.floor(Math.random()*4),i=0;setTimeout(function step(){logo.classList.toggle("glitch");if(++i<k*2)setTimeout(step,40+Math.random()*90);else{logo.classList.remove("glitch");setTimeout(flicker,1200+Math.random()*4200);}},1500+n*900);})();
+  const yel=logo.querySelector(".wm-ghost-y"),cy=logo.querySelector(".wm-ghost-c"),sl=logo.querySelector(".wm-slice"),wm=logo.querySelector(".wordmark");
+  const R=(a,b)=>a+Math.random()*(b-a),band=()=>{const t=R(0,80),h=R(8,28);return`inset(${t}% 0 ${Math.max(0,100-t-h)}% 0)`};let mode=0;
+  const unit=()=>wm.getBoundingClientRect().height/32;
+  function frame(on){if(!on){[yel,cy,sl].forEach(e=>e.style.opacity=0);wm.style.transform="";return}
+    const u=unit(),dx=R(1.5,4.5)*u*(Math.random()<.5?-1:1),dy=R(-1.5,1.5)*u;
+    const show=(e,vis,x)=>{e.style.opacity=vis?1:0;e.style.transform=`translate(${x.toFixed(1)}px,${dy.toFixed(1)}px)`;e.style.clipPath=Math.random()<.5?band():"none"};
+    show(yel,mode!==1,dx);show(cy,mode!==0,mode===2?-dx:dx);sl.style.opacity=1;sl.style.transform=`translate(${(R(-5,5)*u).toFixed(1)}px,0)`;sl.style.clipPath=band();
+    wm.style.transform=Math.random()<.5?`translate(${(R(-1.5,1.5)*u).toFixed(1)}px,0)`:""}
+  function burst(next){mode=Math.floor(Math.random()*3);const k=3+Math.floor(Math.random()*5);let i=0;
+    (function step(){frame(i%2===0||Math.random()<.4);if(++i<k)setTimeout(step,R(35,85));else{frame(false);if(next)setTimeout(()=>burst(true),R(2200,6500));}})()}
+  if(first!=null)first.forEach(t=>setTimeout(()=>burst(false),t));
+  setTimeout(()=>burst(true),2600+n*700);
+  logo.addEventListener("mouseenter",()=>{mode=Math.floor(Math.random()*3);frame(true);setTimeout(()=>frame(false),90);setTimeout(()=>frame(true),140);setTimeout(()=>frame(false),220)});
+}
+document.querySelectorAll(".j13-logo").forEach((l,n)=>j13Animate(l,n,l.closest("#intro")?[380,950]:null));
+
+render();
+(function(){const el=document.getElementById("intro");const B=document.body;if(!el){B.classList.remove("loading");return}
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;let done=false;
+function go(){if(done)return;done=true;
+  const lg=el.querySelector(".j13-logo"),tg=document.querySelector("header .j13-logo");
+  el.classList.add("fly");
+  if(lg&&tg&&!rm){const a=lg.getBoundingClientRect(),b=tg.getBoundingClientRect(),k=b.height/a.height;
+    lg.style.transform=`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${k})`;}
+  setTimeout(()=>B.classList.remove("loading"),rm?0:480);
+  setTimeout(()=>el.remove(),rm?50:1000);}
+const t0=performance.now(),min=rm?300:1500;
+const ready=()=>setTimeout(go,Math.max(0,min-(performance.now()-t0)));
+if(document.readyState==="complete")ready();else addEventListener("load",ready);
+setTimeout(go,3000);el.addEventListener("click",go);})();
+</script>
+</body>
+</html>
