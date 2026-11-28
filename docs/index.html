@@ -190,6 +190,12 @@ body.loading .logo>svg,body.loading .logo{color:transparent}
 .logo,.logo>svg{transition:color .4s}
 body.loading .logo>svg{opacity:0}.logo>svg{transition:opacity .4s}
 @media (prefers-reduced-motion:reduce){.rv{transition:none}}
+.soc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.soc a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(238,241,246,.3);color:#eef1f6;text-decoration:none;font-weight:700;font-size:15px;transition:background .15s}
+.soc a:hover{background:rgba(255,255,255,.1)}.soc svg{width:20px;height:20px}
+.fsoc{display:inline-flex;gap:6px;margin-left:14px;vertical-align:middle}
+.fsoc a{margin:0!important;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#c9d0de}
+.fsoc a:hover{background:rgba(255,255,255,.08);color:#fff}.fsoc svg{width:18px;height:18px}
 </style>
 </head>
 <body class="loading">
@@ -359,6 +365,8 @@ body.loading .logo>svg{opacity:0}.logo>svg{transition:opacity .4s}
     <h2 data-t="zH"></h2>
     <p class="sub" data-t="zSub"></p>
     <div class="cta"><a class="btn btn-acc" href="#download" data-t="navD" style="min-height:56px;font-size:17px;padding:0 28px"></a></div>
+    <p class="sub" style="margin:40px auto 0;font-size:15px" data-t="comm"></p>
+    <div class="soc"><a href="https://discord.gg/R2mBFDvVU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.6 15.6 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.8-.9l.4-.3a12 12 0 0 0 11.6 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>Discord</a><a href="https://www.instagram.com/vernola_team" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a></div>
   </div>
 </section>
 </main>
@@ -366,7 +374,7 @@ body.loading .logo>svg{opacity:0}.logo>svg{transition:opacity .4s}
 <footer>
   <div class="wrap">
     <span class="byj" style="gap:12px;font-weight:600"><span data-j13 style="--h:22px"></span><span>Vernola by j13 · © <span id="yr"></span></span></span>
-    <span><a href="#features" data-t="navF"></a><a href="#pricing" data-t="navP"></a><a href="#download" data-t="navD"></a></span>
+    <span><a href="#features" data-t="navF"></a><a href="#pricing" data-t="navP"></a><a href="#download" data-t="navD"></a><span class="fsoc"><a href="https://discord.gg/R2mBFDvVU" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.6 15.6 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.8-.9l.4-.3a12 12 0 0 0 11.6 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg></a><a href="https://www.instagram.com/vernola_team" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a></span></span>
   </div>
 </footer>
 
@@ -431,14 +439,14 @@ HW:["Відкрийте завантажений файл Vernola-Setup.","Як�
 HM:["Відкрийте Vernola-mac.dmg і перетягніть Vernola в «Програми».","Запустіть Vernola. Якщо macOS попередить — натисніть «Готово».","Відкрийте Системні параметри → Конфіденційність і безпека.","Унизу натисніть «Усе одно відкрити». Більше питати не буде."],
 hNote:"Попередження зникне, щойно програма отримає цифровий підпис.",
 qE:"Питання",qH:"Часті питання",
-Q:[["Це справді безкоштовно?","Так. Vernola та PRO-режим безкоштовні без обмежень у часі. Платна лише підписка PRO+ за €4,99 на місяць."],
+Q:[["Де поставити питання або запропонувати ідею?","У нашому Discord — там команда j13 і інші користувачі. Новини й відео — в Instagram @vernola_team."],["Це справді безкоштовно?","Так. Vernola та PRO-режим безкоштовні без обмежень у часі. Платна лише підписка PRO+ за €4,99 на місяць."],
 ["Де зберігаються мої карти?","На вашому комп'ютері, у папці програми. Ми їх не бачимо. Зробити резервну копію можна в Акаунт → Ваші дані."],
 ["Чи потрібен інтернет?","Ні. Інтернет потрібен лише для AI (якщо ви його підключили) та для завантаження оновлень."],
 ["Як підключити AI?","У налаштуваннях AI вставте свій ключ (наприклад, Anthropic або OpenAI). Ключ зберігається тільки на вашому пристрої."],
 ["Як перенести карти на інший комп'ютер?","Збережіть резервну копію в одній програмі й відновіть її в іншій. Синхронізація через акаунт з'явиться в онлайн-версії."],
 ["Чи буде версія для телефону?","Зараз головна платформа — комп'ютери. На телефоні можна відкрити веб-версію."],
 ["Чому Windows або Mac попереджає при встановленні?","Програма ще не має платного цифрового підпису. Вона безпечна — інструкція вище показує, як відкрити її з першого разу."]],
-zH:"Почніть свою першу карту",zSub:"Безкоштовно, офлайн, на вашому комп'ютері.",foot:"Vernola — продукт J13",soon:"Перший реліз уже готується — посилання з'явиться найближчим часом."},
+comm:"Спільнота Vernola: новини, ідеї, допомога й ранній доступ до нових функцій.",zH:"Почніть свою першу карту",zSub:"Безкоштовно, офлайн, на вашому комп'ютері.",foot:"Vernola — продукт J13",soon:"Перший реліз уже готується — посилання з'явиться найближчим часом."},
 
 en:{navF:"Features",navP:"Pricing",navQ:"FAQ",navD:"Download",
 badge:"An app for Windows and Mac",h1:"Maps that teach.",
@@ -472,14 +480,14 @@ HW:["Open the downloaded Vernola-Setup file.","If you see “Windows protected y
 HM:["Open Vernola-mac.dmg and drag Vernola into Applications.","Launch Vernola. If macOS warns you, click “Done”.","Open System Settings → Privacy & Security.","At the bottom click “Open Anyway”. It won't ask again."],
 hNote:"The warning will disappear once the app is digitally signed.",
 qE:"FAQ",qH:"Frequently asked questions",
-Q:[["Is it really free?","Yes. Vernola and PRO mode are free with no time limit. Only the PRO+ subscription is paid: €4.99 per month."],
+Q:[["Where can I ask a question or suggest an idea?","In our Discord — the j13 team and other users are there. News and videos are on Instagram @vernola_team."],["Is it really free?","Yes. Vernola and PRO mode are free with no time limit. Only the PRO+ subscription is paid: €4.99 per month."],
 ["Where are my maps stored?","On your computer, in the app folder. We can't see them. Make a backup in Account → Your data."],
 ["Do I need the internet?","No. You only need it for AI (if you connect it) and to download updates."],
 ["How do I connect AI?","Paste your own key (e.g. Anthropic or OpenAI) in the AI settings. The key stays only on your device."],
 ["How do I move maps to another computer?","Save a backup in one app and restore it in the other. Account sync is coming with the online version."],
 ["Will there be a phone version?","Computers are the main platform for now. On a phone you can open the web version."],
 ["Why does Windows or Mac warn me during install?","The app doesn't have a paid digital signature yet. It's safe — the steps above show how to open it the first time."]],
-zH:"Start your first map",zSub:"Free, offline, on your computer.",foot:"Vernola — a J13 product",soon:"The first release is on its way — the link will appear soon."},
+comm:"The Vernola community: news, ideas, help and early access to new features.",zH:"Start your first map",zSub:"Free, offline, on your computer.",foot:"Vernola — a J13 product",soon:"The first release is on its way — the link will appear soon."},
 
 ru:{navF:"Возможности",navP:"Тарифы",navQ:"Вопросы",navD:"Скачать",
 badge:"Программа для Windows и Mac",h1:"Карты, которые учат.",
@@ -513,14 +521,14 @@ HW:["Откройте скачанный файл Vernola-Setup.","Если по
 HM:["Откройте Vernola-mac.dmg и перетащите Vernola в «Программы».","Запустите Vernola. Если macOS предупредит — нажмите «Готово».","Откройте Системные настройки → Конфиденциальность и безопасность.","Внизу нажмите «Всё равно открыть». Больше спрашивать не будет."],
 hNote:"Предупреждение исчезнет, как только программа получит цифровую подпись.",
 qE:"Вопросы",qH:"Частые вопросы",
-Q:[["Это правда бесплатно?","Да. Vernola и PRO-режим бесплатны без ограничений по времени. Платная только подписка PRO+ за €4,99 в месяц."],
+Q:[["Где задать вопрос или предложить идею?","В нашем Discord — там команда j13 и другие пользователи. Новости и видео — в Instagram @vernola_team."],["Это правда бесплатно?","Да. Vernola и PRO-режим бесплатны без ограничений по времени. Платная только подписка PRO+ за €4,99 в месяц."],
 ["Где хранятся мои карты?","На вашем компьютере, в папке программы. Мы их не видим. Сделать резервную копию можно в Аккаунт → Ваши данные."],
 ["Нужен ли интернет?","Нет. Интернет нужен только для AI (если вы его подключили) и для загрузки обновлений."],
 ["Как подключить AI?","В настройках AI вставьте свой ключ (например, Anthropic или OpenAI). Ключ хранится только на вашем устройстве."],
 ["Как перенести карты на другой компьютер?","Сохраните резервную копию в одной программе и восстановите в другой. Синхронизация через аккаунт появится в онлайн-версии."],
 ["Будет ли версия для телефона?","Сейчас главная платформа — компьютеры. На телефоне можно открыть веб-версию."],
 ["Почему Windows или Mac предупреждает при установке?","У программы пока нет платной цифровой подписи. Она безопасна — инструкция выше показывает, как открыть её с первого раза."]],
-zH:"Начните свою первую карту",zSub:"Бесплатно, офлайн, на вашем компьютере.",foot:"Vernola — продукт J13",soon:"Первый релиз уже готовится — ссылка появится в ближайшее время."},
+comm:"Сообщество Vernola: новости, идеи, помощь и ранний доступ к новым функциям.",zH:"Начните свою первую карту",zSub:"Бесплатно, офлайн, на вашем компьютере.",foot:"Vernola — продукт J13",soon:"Первый релиз уже готовится — ссылка появится в ближайшее время."},
 
 es:{navF:"Funciones",navP:"Precios",navQ:"Preguntas",navD:"Descargar",
 badge:"Una app para Windows y Mac",h1:"Mapas que enseñan.",
@@ -554,14 +562,14 @@ HW:["Abre el archivo Vernola-Setup descargado.","Si aparece «Windows protegió 
 HM:["Abre Vernola-mac.dmg y arrastra Vernola a Aplicaciones.","Abre Vernola. Si macOS avisa, pulsa «OK».","Abre Ajustes del Sistema → Privacidad y seguridad.","Abajo pulsa «Abrir igualmente». No volverá a preguntar."],
 hNote:"El aviso desaparecerá cuando la app tenga firma digital.",
 qE:"Preguntas",qH:"Preguntas frecuentes",
-Q:[["¿De verdad es gratis?","Sí. Vernola y el modo PRO son gratis sin límite de tiempo. Solo la suscripción PRO+ es de pago: 4,99 € al mes."],
+Q:[["¿Dónde pregunto o propongo una idea?","En nuestro Discord: allí están el equipo j13 y otros usuarios. Noticias y vídeos en Instagram @vernola_team."],["¿De verdad es gratis?","Sí. Vernola y el modo PRO son gratis sin límite de tiempo. Solo la suscripción PRO+ es de pago: 4,99 € al mes."],
 ["¿Dónde se guardan mis mapas?","En tu ordenador, en la carpeta de la app. No podemos verlos. Haz una copia en Cuenta → Tus datos."],
 ["¿Necesito internet?","No. Solo para la IA (si la conectas) y para descargar actualizaciones."],
 ["¿Cómo conecto la IA?","Pega tu propia clave (p. ej. Anthropic u OpenAI) en los ajustes de IA. La clave se queda solo en tu dispositivo."],
 ["¿Cómo paso mis mapas a otro ordenador?","Guarda una copia en una app y restáurala en la otra. La sincronización con cuenta llegará con la versión online."],
 ["¿Habrá versión para móvil?","Por ahora la plataforma principal son los ordenadores. En el móvil puedes abrir la versión web."],
 ["¿Por qué Windows o Mac avisa al instalar?","La app aún no tiene una firma digital de pago. Es segura: los pasos de arriba muestran cómo abrirla la primera vez."]],
-zH:"Empieza tu primer mapa",zSub:"Gratis, sin conexión, en tu ordenador.",foot:"Vernola — un producto de J13",soon:"La primera versión está en camino: el enlace aparecerá pronto."}
+comm:"La comunidad de Vernola: noticias, ideas, ayuda y acceso anticipado a novedades.",zH:"Empieza tu primer mapa",zSub:"Gratis, sin conexión, en tu ordenador.",foot:"Vernola — un producto de J13",soon:"La primera versión está en camino: el enlace aparecerá pronto."}
 };
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
