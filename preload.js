@@ -2,6 +2,7 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('VERNOLA_DESKTOP', {
   platform: process.platform,
+  net: (url, opts) => ipcRenderer.invoke('ai:net', url, opts),
   updates: {
     get: () => ipcRenderer.invoke('upd:get'),
     check: () => ipcRenderer.invoke('upd:check'),

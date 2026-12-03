@@ -1,5 +1,5 @@
 // Vernola by J13 — desktop shell (Electron)
-const { app, BrowserWindow, shell, Menu, session, dialog, ipcMain } = require('electron');
+const { app, BrowserWindow, shell, Menu, session, dialog, ipcMain, net } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -77,6 +77,20 @@ ipcMain.handle('upd:install', () => { if (updater && upd.status === 'ready') set
 ipcMain.handle('upd:download', () => {
   if (canInstall && updater && upd.status === 'found') { push({ status: 'downloading', progress: 0 }); updater.downloadUpdate().catch(() => push({ status: 'error' })); }
   else if (RELEASES) shell.openExternal(RELEASES);
+});
+
+/* ---------- AI requests (from the main process: no browser CORS limits) ---------- */
+ipcMain.handle('ai:net', async (e, url, opts) => {
+  try {
+    const u = new URL(String(url));
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
+    if (u.protocol !== 'https:' && !(u.protocol === 'http:' && local)) return { error: 'blocked_url' };
+    const o = opts || {};
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 180000);
+    const r = await net.fetch(u.toString(), { method: o.method || 'POST', headers: o.headers || {}, body: o.body, signal: ctl.signal });
+    const body = await r.text(); clearTimeout(t);
+    return { status: r.status, body };
+  } catch (err) { return { error: String(err && err.message || err) }; }
 });
 
 /* ---------- app ---------- */
