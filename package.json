@@ -1,7 +1,7 @@
 {
   "name": "vernola",
   "productName": "Vernola",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Vernola by J13 — карти, які вчать",
   "author": "J13",
   "license": "UNLICENSED",
@@ -79,6 +79,21 @@
       "owner": "rkpvrkddsb-sketch",
       "repo": "vernola",
       "releaseType": "release"
+    },
+    "appx": {
+      "applicationId": "Vernola",
+      "identityName": "REPLACE_WITH_PACKAGE_IDENTITY_NAME",
+      "publisher": "CN=REPLACE_WITH_PUBLISHER_ID",
+      "publisherDisplayName": "j13",
+      "displayName": "Vernola",
+      "backgroundColor": "#23253a",
+      "languages": [
+        "uk-UA",
+        "en-US",
+        "ru-RU",
+        "es-ES"
+      ],
+      "artifactName": "Vernola-Store.${ext}"
     }
   },
   "dependencies": {

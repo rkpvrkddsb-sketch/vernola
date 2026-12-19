@@ -7,6 +7,7 @@ if (!app.requestSingleInstanceLock()) { app.quit(); }
 
 const pkg = require('./package.json');
 const RELEASES = pkg.releasesUrl || '';
+const SITE = 'https://rkpvrkddsb-sketch.github.io/vernola/';
 const USER = app.getPath('userData');
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(USER, f), 'utf8')); } catch (e) { return d; } };
 const writeJSON = (f, v) => { try { fs.writeFileSync(path.join(USER, f), JSON.stringify(v)); } catch (e) {} };
@@ -43,11 +44,14 @@ try { updater = require('electron-updater').autoUpdater; } catch (e) { updater =
 const settings = Object.assign({ autoUpdate: true }, readJSON('settings.json', {}));
 // macOS installs updates only for signed apps; until signing, Mac users download the new .dmg.
 const canInstall = process.platform !== 'darwin' || !!pkg.macSigned;
-const upd = { status: app.isPackaged && updater ? 'idle' : 'dev', version: null, progress: 0, current: app.getVersion(), canInstall, auto: false };
+const STORE = !!process.windowsStore || !!process.mas;
+if (STORE) updater = null;
+const upd = { store: STORE, status: STORE ? 'store' : (app.isPackaged && updater ? 'idle' : 'dev'), version: null, progress: 0, current: app.getVersion(), canInstall, auto: false };
 const push = (patch) => { Object.assign(upd, patch); if (win && !win.isDestroyed()) win.webContents.send('vernola:upd', { ...upd }); };
 let manual = false, timer = null;
 
 function check(isManual) {
+  if (STORE) { push({ status: 'store' }); return; }
   if (!updater || !app.isPackaged) { push({ status: 'dev' }); return; }
   if (upd.status === 'downloading' || upd.status === 'ready') { push({}); return; }
   manual = !!isManual;
@@ -57,7 +61,7 @@ function check(isManual) {
 }
 function schedule() {
   clearInterval(timer); timer = null;
-  if (!settings.autoUpdate) return;
+  if (!settings.autoUpdate || STORE) return;
   setTimeout(() => check(false), 8000);
   timer = setInterval(() => check(false), 4 * 60 * 60 * 1000);
 }
@@ -101,13 +105,13 @@ app.whenReady().then(() => {
     if (p) item.setSavePath(p); else item.cancel();
   });
   const mac = process.platform === 'darwin';
-  const checkItem = { label: 'Check for Updates…', click: () => { check(true); if (win) win.webContents.send('vernola:open-updates'); } };
+  const checkItem = STORE ? { label: 'Updates come from the Store', enabled: false } : { label: 'Check for Updates…', click: () => { check(true); if (win) win.webContents.send('vernola:open-updates'); } };
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     ...(mac ? [{ label: app.name, submenu: [{ role: 'about' }, checkItem, { type: 'separator' }, { role: 'hide' }, { role: 'hideOthers' }, { role: 'unhide' }, { type: 'separator' }, { role: 'quit' }] }] : []),
     { role: 'fileMenu' }, { role: 'editMenu' },
     { label: 'View', submenu: [{ role: 'reload' }, { role: 'togglefullscreen' }, { type: 'separator' }, { role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { type: 'separator' }, { role: 'toggleDevTools' }] },
     { role: 'windowMenu' },
-    { role: 'help', submenu: [...(mac ? [] : [checkItem, { type: 'separator' }]), { label: 'Vernola website', click: () => RELEASES && shell.openExternal(RELEASES.replace(/\/releases\/latest$/, '')) }] }
+    { role: 'help', submenu: [...(mac ? [] : [checkItem, { type: 'separator' }]), { label: 'Vernola website', click: () => shell.openExternal(SITE) }, { label: 'Privacy Policy', click: () => shell.openExternal(SITE + 'privacy.html') }, { label: 'Terms of Use', click: () => shell.openExternal(SITE + 'terms.html') }, { type: 'separator' }, { label: 'Discord', click: () => shell.openExternal('https://discord.gg/R2mBFDvVU') }] }
   ]));
   create();
   schedule();
