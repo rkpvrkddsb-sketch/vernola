@@ -82,8 +82,8 @@
     },
     "appx": {
       "applicationId": "Vernola",
-      "identityName": "REPLACE_WITH_PACKAGE_IDENTITY_NAME",
-      "publisher": "CN=REPLACE_WITH_PUBLISHER_ID",
+      "identityName": "J13.Vernola",
+      "publisher": "CN=00000000-0000-0000-0000-000000000000",
       "publisherDisplayName": "j13",
       "displayName": "Vernola",
       "backgroundColor": "#23253a",
