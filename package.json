@@ -47,7 +47,14 @@
         }
       ],
       "icon": "build/icon.png",
-      "identity": null
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Vernola uses the microphone only when you record a voice note.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "dmg": {
       "title": "Vernola",
@@ -94,6 +101,13 @@
         "es-ES"
       ],
       "artifactName": "Vernola-Store.${ext}"
+    },
+    "mas": {
+      "entitlements": "build/entitlements.mas.plist",
+      "entitlementsInherit": "build/entitlements.mas.inherit.plist",
+      "hardenedRuntime": false,
+      "category": "public.app-category.productivity",
+      "artifactName": "Vernola-MacAppStore.${ext}"
     }
   },
   "dependencies": {

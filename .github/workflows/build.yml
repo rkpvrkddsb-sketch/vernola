@@ -10,17 +10,22 @@ on:
         description: 'Зібрати пакет для Microsoft Store (.appx)'
         type: boolean
         default: false
+      mas:
+        description: 'Зібрати пакет для Mac App Store (.pkg)'
+        type: boolean
+        default: false
   push:
     tags: ['v*']
   release:
     types: [published]
 concurrency:
-  group: build-${{ github.ref }}
+  group: build-${{ github.ref }}-${{ inputs.release }}-${{ inputs.store }}-${{ inputs.mas }}
   cancel-in-progress: true
 permissions:
   contents: write
 jobs:
   build:
+    if: github.event_name != 'workflow_dispatch' || inputs.release
     strategy:
       matrix:
         os: [windows-latest, macos-latest]
@@ -30,10 +35,24 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install
-      - run: npx electron-builder --publish never
+      - name: Build
         shell: bash
         env:
-          CSC_IDENTITY_AUTO_DISCOVERY: false
+          MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          EXTRA=""
+          if [ "$RUNNER_OS" = "macOS" ] && [ -n "$MAC_CERT_P12" ]; then
+            # Developer ID signing + notarization (no more "unidentified developer" warning)
+            export CSC_LINK="$MAC_CERT_P12" CSC_KEY_PASSWORD="$MAC_CERT_PASSWORD"
+            EXTRA="-c.mac.notarize=true -c.extraMetadata.macSigned=true"
+          else
+            export CSC_IDENTITY_AUTO_DISCOVERY=false
+          fi
+          npx electron-builder --publish never $EXTRA
       - uses: actions/upload-artifact@v4
         with:
           name: vernola-${{ matrix.os }}
@@ -81,3 +100,34 @@ jobs:
         with:
           name: vernola-microsoft-store
           path: release/*.appx
+
+  mas:
+    if: github.event_name == 'workflow_dispatch' && inputs.mas
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - name: Build for Mac App Store
+        shell: bash
+        env:
+          MAS_CERTS_P12: ${{ secrets.MAS_CERTS_P12 }}
+          MAS_CERTS_PASSWORD: ${{ secrets.MAS_CERTS_PASSWORD }}
+          MAS_PROVISION_PROFILE: ${{ secrets.MAS_PROVISION_PROFILE }}
+        run: |
+          if [ -n "$MAS_CERTS_P12" ] && [ -n "$MAS_PROVISION_PROFILE" ]; then
+            echo "$MAS_PROVISION_PROFILE" | base64 --decode > build/embedded.provisionprofile
+            export CSC_LINK="$MAS_CERTS_P12" CSC_KEY_PASSWORD="$MAS_CERTS_PASSWORD"
+            npx electron-builder --mac mas --universal --publish never -c.mas.provisioningProfile=build/embedded.provisionprofile
+          else
+            echo "::warning::No Mac App Store certificates yet — building an unsigned test package (cannot be uploaded to Apple)."
+            export CSC_IDENTITY_AUTO_DISCOVERY=false
+            npx electron-builder --mac mas --universal --publish never -c.mas.identity=null
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vernola-mac-app-store
+          path: |
+            release/*.pkg
+            release/mas-universal/*.app
