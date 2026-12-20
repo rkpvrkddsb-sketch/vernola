@@ -121,9 +121,8 @@ jobs:
             export CSC_LINK="$MAS_CERTS_P12" CSC_KEY_PASSWORD="$MAS_CERTS_PASSWORD"
             npx electron-builder --mac mas --universal --publish never -c.mas.provisioningProfile=build/embedded.provisionprofile
           else
-            echo "::warning::No Mac App Store certificates yet — building an unsigned test package (cannot be uploaded to Apple)."
-            export CSC_IDENTITY_AUTO_DISCOVERY=false
-            npx electron-builder --mac mas --universal --publish never -c.mas.identity=null
+            echo "::error::Mac App Store build needs the MAS_CERTS_P12, MAS_CERTS_PASSWORD and MAS_PROVISION_PROFILE secrets (see ЯК-ВИПУСТИТИ-APPLE.md)."
+            exit 1
           fi
       - uses: actions/upload-artifact@v4
         with:
